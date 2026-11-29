@@ -2,6 +2,12 @@ version = 1
 revision = 3
 requires-python = "==3.11.*"
 
+[manifest]
+members = [
+    "minervachem",
+    "minervachem-lamel",
+]
+
 [[package]]
 name = "anyio"
 version = "4.14.2"
@@ -1160,6 +1166,9 @@ dev = [
     { name = "pytdc" },
     { name = "pytest" },
 ]
+lamel = [
+    { name = "minervachem-lamel" },
+]
 
 [package.metadata]
 requires-dist = [
@@ -1174,6 +1183,7 @@ requires-dist = [
     { name = "jupyterlab" },
     { name = "lightgbm" },
     { name = "matplotlib" },
+    { name = "minervachem-lamel", marker = "extra == 'lamel'", editable = "lamel" },
     { name = "networkx" },
     { name = "numpy" },
     { name = "pandas" },
@@ -1189,7 +1199,17 @@ requires-dist = [
     { name = "svglib" },
     { name = "tqdm" },
 ]
-provides-extras = ["dev"]
+provides-extras = ["lamel", "dev"]
+
+[[package]]
+name = "minervachem-lamel"
+source = { editable = "lamel" }
+dependencies = [
+    { name = "minervachem" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "minervachem", editable = "." }]
 
 [[package]]
 name = "mistune"

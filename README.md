@@ -19,6 +19,17 @@ For development, clone this repository and run:
 uv sync --all-extras
 ```
 
+## Optional LAMEL package
+
+LAMEL is published separately as `minervachem-lamel`:
+
+```bash
+pip install minervachem-lamel
+```
+
+You can also install it with `pip install "minervachem[lamel]"`.
+See [LAMEL](lamel/README.md) for its API and development instructions.
+
 # Getting started with `minervachem`
 
 We recommend looking through and running the notebooks in the `demos/` directory for a detailed introduction to `minervachem`'s funcitonality.

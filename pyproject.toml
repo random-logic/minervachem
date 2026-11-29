@@ -59,6 +59,9 @@ Homepage = "https://github.com/lanl/minervachem"
 "Source Code" = "https://github.com/lanl/minervachem"
 
 [project.optional-dependencies]
+lamel = [
+    "minervachem-lamel<1.0",
+]
 dev = [
     "pytest>=6.2.4",
     "coverage>=5.5",
@@ -76,3 +79,10 @@ include = ["minervachem*"]
 
 [tool.setuptools_scm]
 git_describe_command = "git describe --dirty --tags --long --match v[0-9]*"
+
+[tool.uv.workspace]
+members = ["lamel"]
+
+[tool.uv.sources]
+minervachem = { workspace = true }
+minervachem-lamel = { workspace = true }

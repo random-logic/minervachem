@@ -1,0 +1,36 @@
+[build-system]
+requires = [
+    "setuptools>=61,<82",
+    "setuptools-scm[simple]>=9.2",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minervachem-lamel"
+dynamic = ["version"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: BSD License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Software Development :: Libraries",
+]
+description = "LAMEL add-on for MinervaChem"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "minervachem>0.0.2,<1",
+]
+
+[tool.setuptools]
+packages = ["lamel"]
+package-dir = { lamel = "." }
+
+[tool.setuptools_scm]
+root = ".."
+
+git_describe_command = "git describe --dirty --tags --long --match lamel-v[0-9]*"
+tag_regex = "^lamel-v(?P<version>[0-9].*)$"
