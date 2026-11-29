@@ -50,10 +50,7 @@ dependencies = [
     "sparse>=0.13.0",
     "dask",
     "distributed",
-    "rdkit>2023.9.6,<2026.0",
-    "buhito<1",
-    "reportlab",
-    "architector",
+    "rdkit",
 ]
 
 [project.urls]
@@ -62,31 +59,20 @@ Homepage = "https://github.com/lanl/minervachem"
 "Source Code" = "https://github.com/lanl/minervachem"
 
 [project.optional-dependencies]
-lamel = [
-    "minervachem-lamel<1.0",
-]
 dev = [
-    "pytest>=6.2.4,<10.0",
-    "coverage>=5.5,<8.0",
+    "pytest>=6.2.4",
+    "coverage>=5.5",
     "PyTDC",
-    "setuptools>=61,<82",
-    "xgboost",
 ]
 
 [tool.pytest.ini_options]
 addopts = "-v"
 testpaths = ["tests"]
 
-[tool.uv.workspace]
-members = ["lamel"]
-
-[tool.uv.sources]
-minervachem = { workspace = true }
-minervachem-lamel = { workspace = true }
-
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["minervachem*"]
 
-[tool.setuptools.package-data]
-"minervachem.mcts.sa_score" = ["fpscores.pkl.gz", "LICENSE", "README.md"]
+
+[tool.setuptools_scm]
+git_describe_command = "git describe --dirty --tags --long --match v[0-9]*"

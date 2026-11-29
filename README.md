@@ -7,27 +7,21 @@ keep track of what version you are using if you need to maintain consistency.
 
 ## Installation
 
-1. Clone this repo and `cd` into it
-2. `uv sync --all-extras`
+Install from PyPI:
 
-## Optional Add-ons
-* [LAMEL](https://github.com/random-logic/minervachem/tree/main/lamel#readme)
+```bash
+pip install minervachem
+```
+
+For development, clone this repository and run:
+
+```bash
+uv sync --all-extras
+```
 
 # Getting started with `minervachem`
 
 We recommend looking through and running the notebooks in the `demos/` directory for a detailed introduction to `minervachem`'s funcitonality.
-
-## Running Reddit Demo
-
-### Graphlets
-```sh
-uv run python demos/reddit_example/reddit_graphlets_example.py
-```
-
-### Benchmark
-```sh
-uv run python demos/reddit_example/reddit_individual_graphs_benchmark.py demos/reddit_example/reddit_graphs_benchmarks
-```
 
 ## Highlights
 
